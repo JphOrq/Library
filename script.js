@@ -1,4 +1,7 @@
 const storageKey = "Book";
+const paletteKey = "library-palette";
+const paletteSelect = document.querySelector("#palette-select");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const bookList = document.querySelector("#books");
 const bookTemplate = document.querySelector("#book-template");
 const search = document.querySelector("#book-search");
@@ -300,11 +303,49 @@ form.addEventListener("submit", (event) => {
     }
 });
 
+function applyPalette(palette) {
+    const available = Array.from(paletteSelect.options).some((option) => option.value === palette);
+    const selectedPalette = available ? palette : "yellow";
+    const root = document.documentElement;
+
+    root.dataset.palette = selectedPalette;
+    paletteSelect.value = selectedPalette;
+    themeColor.content = getComputedStyle(root).getPropertyValue("--header-bg").trim();
+}
+
+function restorePalette() {
+    let savedPalette;
+    try {
+        savedPalette = localStorage.getItem(paletteKey);
+    } catch {
+        savedPalette = null;
+    }
+    applyPalette(savedPalette);
+}
+
+paletteSelect.addEventListener("change", () => {
+    applyPalette(paletteSelect.value);
+    try {
+        localStorage.setItem(paletteKey, paletteSelect.value);
+    } catch {
+        // The selected palette still applies for this visit.
+    }
+});
+
 window.addEventListener("storage", (event) => {
-    if (event.storageArea === localStorage && (event.key === storageKey || event.key === null)) {
+    if (event.storageArea !== localStorage) {
+        return;
+    }
+
+    if (event.key === paletteKey || event.key === null) {
+        restorePalette();
+    }
+
+    if (event.key === storageKey || event.key === null) {
         loadLibrary();
     }
 });
 
+restorePalette();
 document.querySelector("#footer-year").textContent = new Date().getFullYear();
 loadLibrary();
