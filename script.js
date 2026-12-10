@@ -243,3 +243,7 @@ function closeModal() {
     }
   }
 }
+
+//footer year
+let footerYear = document.getElementById("footer-year");
+footerYear.textContent = new Date().getFullYear();
