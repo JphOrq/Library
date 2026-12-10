@@ -131,22 +131,28 @@
             <div class="form-fields">
                 <div class="form-field">
                     <label for="book-title">Title</label>
-                    <input id="book-title" name="title" type="text" placeholder="e.g. The Hobbit" required autofocus>
+                    <input id="book-title" name="title" type="text" placeholder="e.g. The Hobbit" required>
                 </div>
                 <div class="form-field">
                     <label for="book-author">Author</label>
                     <input id="book-author" name="author" type="text" placeholder="e.g. J.R.R. Tolkien" required>
                 </div>
-                <div class="form-field">
-                    <label for="book-pages">Pages</label>
-                    <input id="book-pages" name="pages" type="number" placeholder="e.g. 310" min="1" step="1" required>
-                </div>
+                <div class="page-fields">
+                    <div class="form-field">
+                        <label for="book-pages">Total pages</label>
+                        <input id="book-pages" name="pages" type="number" placeholder="e.g. 310" min="1" step="1" required>
+                        </div>
+                    <div class="form-field">
+                        <label for="book-current-page">Current page</label>
+                        <input id="book-current-page" name="currentPage" type="number" value="0" min="0" step="1" required>
+                    </div>
+                    </div>
                 <label class="read-field"><input name="read" type="checkbox"> I’ve already read this book</label>
                 <p class="form-error" id="form-error" role="alert" hidden></p>
             </div>
             <div class="dialog-actions">
                 <button class="button button-outline" type="button" data-close-book-dialog>Cancel</button>
-                <button class="button button-primary" type="submit">Add book</button>
+                <button class="button button-primary" id="save-book" type="submit">Add book</button>
             </div>
         </form>
     </dialog>
@@ -164,7 +170,11 @@
                 <p class="book-author"></p>
             </div>
             <div class="book-footer">
-                <span class="book-pages"></span>
+                <progress class="reading-progress" value="0" aria-label="Reading progress"></progress>
+                <button class="book-progress-button" type="button" title="Update progress">
+                    <span class="book-pages"></span>
+                    <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                    </button>
                 <button class="book-status" type="button">
                     <i class="fa-solid" aria-hidden="true"></i>
                     <span></span>

@@ -476,8 +476,38 @@ main {
     line-height: 1.35;
 }
 
-.book-author,
-.book-pages {
+.reading-progress {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 0.5rem;
+    accent-color: var(--accent);
+}
+
+.book-progress-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--accent-deep);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-align: left;
+}
+
+.book-progress-button:hover .book-pages {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.book-progress-button i {
+    font-size: 0.7rem;
+}
+
+.book-author {
     color: var(--muted);
     font-size: 0.875rem;
 }
@@ -633,6 +663,12 @@ main {
     padding: 1.2rem 1.25rem;
 }
 
+.page-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
 .form-field label,
 .read-field {
     font-size: 0.9rem;
@@ -646,6 +682,11 @@ main {
     border: 1px solid #e2c8aa;
     border-radius: 0.6rem;
     color: var(--ink);
+}
+
+.form-field input[readonly] {
+    background: var(--paper);
+    color: var(--muted);
 }
 
 .read-field {
